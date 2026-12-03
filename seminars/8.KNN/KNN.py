@@ -688,8 +688,8 @@ def _(mo):
 
     ## 7.2 All distances become the same
 
-    200 random points in a cube, and all the distances between pairs of them (divided by their mean, so different
-    dimensions can be compared):
+    200 random points in a unit hypercube $[0, 1]^n$ (a square for $n = 2$, the same shape in more dimensions), and all
+    the distances between pairs of them (divided by their mean, so different dimensions can be compared):
     """)
     return
 
