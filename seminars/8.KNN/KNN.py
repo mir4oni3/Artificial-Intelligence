@@ -652,6 +652,13 @@ def _(mo):
     Note also that kNN regression can never predict outside the range of the training values - it only averages them. A
     linear model can **extrapolate** (continue its line beyond the data), but kNN can't do this.
 
+    **An example of why extrapolation can be useful**: imagine you are implementing Excel's **AutoFill** - you type
+    values into a few cells, then drag the fill handle to continue the pattern automatically. For example, if you type
+    1, 3, 5 and drag the fill handle further, you expect Excel to fill the next cells with 7, 9, 11 and so on. Linear
+    regression extrapolates this easily - it fits a line through the entered values and continues it. kNN regression
+    cannot - the nearest neighbours of every new cell are the last values entered, so it keeps predicting roughly the
+    same number (with $k = 1$: 5, 5, 5, ...).
+
     ## 6.3 Side by side
 
     | | Linear regression | Logistic regression | kNN |
