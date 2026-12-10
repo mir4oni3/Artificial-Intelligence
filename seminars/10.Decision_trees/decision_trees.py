@@ -47,8 +47,7 @@ def _(mo):
     mo.md(r"""
     ## Setup: imports and helper code
 
-    The helpers draw the figures. `grow_threshold_tree` is a version of the tree algorithm from section 4 for numerical
-    features (section 5). You do not need to understand the helper code.
+    The helpers draw the figures. You do not need to understand the helper code.
     """)
     return
 
@@ -344,7 +343,7 @@ def _(mo):
     and repeat until a leaf is reached. The leaf's label is the prediction.
 
     Below is a tree for the tennis data from the last lecture ("do we play tennis today?"). It is exactly the tree that the
-    ID3 algorithm (section 4) learns from this data:
+    ID3 algorithm learns from this data:
     """)
     return
 
@@ -448,8 +447,7 @@ def _(mo):
     - $S_v$ is the subset of examples where $A$ has the value $v$
     - $H(S)$ is the entropy of the set before the split
     - $H(S_v)$ is the entropy of the subset $S_v$ (after the split)
-    - $H(S_v)$ is weighted by $\frac{|S_v|}{|S|}$, the share of the examples in $S_v$ - a big messy subset hurts more than a
-      small one
+    - $H(S_v)$ is weighted by $\frac{|S_v|}{|S|}$, the share of the examples in $S_v$, because we want to punish impurity in big datasets more than the impurity in small datasets
     """)
     return
 
@@ -575,9 +573,9 @@ def _(draw_regions, make_two_groups, np):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    - **Max depth 1**: a single question - one vertical line. Simple, but crude (**underfitting**).
+    - **Max depth 1**: a single question - one vertical line. Simple, but not exact (**underfitting**).
     - **Max depth 3**: a few rectangles.
-    - **No limit**: the tree keeps asking questions until every leaf is pure, achieving 100% training accuracy. It carves out tiny rectangles around single points that are on the "wrong" side because of noise (**overfitting**). The validation accuracy is lower than with depth 3.
+    - **No limit**: the tree keeps asking questions until every leaf is pure, achieving 100% training accuracy. It creates tiny rectangles around single points that are on the "wrong" side because of noise (**overfitting**). The validation accuracy is lower than with depth 3.
 
     > The true boundary between the groups is a **diagonal** line, and decision trees can only
       approximate it with a **staircase** of horizontal and vertical steps. Logistic regression will probably perform better on this data, since it could draw this diagonal with a single line.
@@ -587,8 +585,7 @@ def _(mo):
 
     ## 6.1 A deep tree memorizes
 
-    Without a limit, a tree grows until every leaf is pure. With enough questions it can always separate the training examples perfectly (unless two identical examples
-    have different labels), even if the leaves end up containing
+    Without a limit, a tree grows until every leaf is pure. With enough questions it can always separate the training examples perfectly, even if the leaves end up containing
     one example each. Such a tree has learned the **noise** of the training set, not the pattern:
     """)
     return
@@ -609,8 +606,7 @@ def _(
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The familiar picture from the previous lectures: the training accuracy keeps rising to 100%, the validation accuracy is
-    best for a shallow tree and then falls. The depth of the tree controls its complexity:
+    The training accuracy keeps rising to 100%, the validation accuracy is best for a shallow tree and then falls. The depth of the tree controls its complexity:
 
     - a **shallow** tree: high bias, low variance - underfitting
     - a **deep** tree: low bias, high variance - overfitting
@@ -629,7 +625,7 @@ def _(mo):
     **Post-pruning** - first grow the full tree, then cut back the branches that do not help.
     For example, **reduced error pruning** tries to replace a subtree with a leaf, and keeps the change if the accuracy on a **validation** set does not get worse, or discards it if it gets worse. Repeat while it helps.
 
-    > Pre-pruning is simpler and faster, but it can stop too early - a split that looks useless now may enable very useful splits below it. Post-pruning sees the whole tree before deciding, which usually gives better results. The thresholds (maximum depth, minimum examples, minimum gain) are **hyperparameters** - choose them with a validation set or with cross-validation.
+    > Pre-pruning is simpler and faster, but it can stop too early. A split that looks useless now may enable very useful splits below it. Post-pruning sees the whole tree before deciding, which usually gives better results. The thresholds (maximum depth, minimum examples, minimum gain) are **hyperparameters**. We usually choose them using cross-validation.
 
     ---
 
